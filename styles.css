@@ -1,0 +1,84 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: 
+        radial-gradient(circle at top, rgba(21, 58, 94, 0.4), transparent 40%),
+        linear-gradient(to bottom,#111, #050505 );
+}
+
+.Pelotitas{
+    display: flex; 
+    gap: 10rem;
+
+}
+
+.Pelotita{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; 
+    background: rgba(53, 228, 211, 0.715); 
+    box-shadow: 0 0 60px rgb(37, 106, 111); 
+}
+
+@keyframes Vertical{
+    0%{
+        transform: translateY(0);
+    }
+    25%{
+        transform: translateY(-25vh);
+    }
+    50%{
+        transform: translateY(0);
+    }
+    75%{
+        transform: translateY(25vh);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+@keyframes Horizontal{
+    0%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(-25vh);
+    }
+    50%{
+        transform: translateX(0);
+    }
+    75%{
+        transform: translateX(25vh);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+@media(min-width: 0px){
+    .Pelotitas{
+        flex-direction: column;
+    }
+    .Pelotita{
+        animation: Horizontal 3s linear infinite;
+    }
+    
+}
+
+@media(min-width: 1024px){
+    .Pelotitas{
+        flex-direction: row;
+    }
+    .Pelotita{
+        animation: Vertical 5s linear infinite;
+    }
+}
